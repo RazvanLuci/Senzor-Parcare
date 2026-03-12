@@ -1,0 +1,49 @@
+Componente:
+	un senzor ultrasonic (tipic HC‑SR04 ultrasonic sensor)
+	4 LED-uri
+	o placă Arduino Uno (sau compatibilă)
+
+Conectare Senzor Ultrasonic:
+
+| Pin senzor | Conectare Arduino |
+| ---------- | ----------------- |
+| VCC        | 5V                |
+| GND        | GND               |
+| TRIG       | Pin 12            |
+| ECHO       | Pin 13            |
+
+Conectare LED:
+| LED  | Pin Arduino | Conectare                   |
+| ---- | ----------- | --------------------------- |
+| LED1 | Pin 2       | Pin 2 → Rezistor → Anod LED |
+| LED2 | Pin 3       | Pin 3 → Rezistor → Anod LED |
+| LED3 | Pin 4       | Pin 4 → Rezistor → Anod LED |
+| LED4 | Pin 5       | Pin 5 → Rezistor → Anod LED |
+
+Schema Logica:
+                Arduino UNO
+
+            +5V  ------------------- VCC (HC-SR04)
+            GND  ------------------- GND (HC-SR04)
+
+Pin 12 ----------------------------- TRIG
+Pin 13 ----------------------------- ECHO
+
+
+Pin 2 ----[220Ω]----|>|---- GND      LED1
+Pin 3 ----[220Ω]----|>|---- GND      LED2
+Pin 4 ----[220Ω]----|>|---- GND      LED3
+Pin 5 ----[220Ω]----|>|---- GND      LED4
+
+Principiul de functionare:
+Programul:
+Trimite impuls ultrasonic prin TRIG.
+ECHO măsoară timpul până revine unda.
+Se calculează distanța.
+În funcție de distanță se aprinde un LED:
+| Distanță   | LED  |
+| ---------- | ---- |
+| < 10 cm    | LED1 |
+| 10 – 20 cm | LED2 |
+| 20 – 30 cm | LED3 |
+| > 30 cm    | LED4 |
